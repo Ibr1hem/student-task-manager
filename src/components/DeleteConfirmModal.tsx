@@ -1,6 +1,6 @@
 import React from 'react';
 import { Task } from '../types/task';
-import { AlertTriangle, Trash2, X } from 'lucide-react';
+import { AlertTriangle, Trash2 } from 'lucide-react';
 
 interface DeleteConfirmModalProps {
   task: Task | null;

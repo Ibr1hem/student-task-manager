@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Task, TaskFilter, TaskFormData } from './types/task';
 import {
   loadTasksFromStorage,

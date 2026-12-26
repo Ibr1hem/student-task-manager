@@ -24,7 +24,7 @@ setInterval(() => {
       rateLimitMap.delete(ip);
     }
   }
-}, 5 * 60 * 1000);
+}, 5 * 60 * 1000).unref();
 
 function getClientIp(req: any): string {
   const forwarded = req.headers?.['x-forwarded-for'];
@@ -144,7 +144,7 @@ Break this down into 3 to 6 practical sequential steps.`;
       headers: {
         'Authorization': `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
-        'HTTP-Referer': process.env.APP_URL || 'https://student-task-manager.app',
+        'HTTP-Referer': process.env.APP_URL || 'https://student-task-manager-orcin-five.vercel.app',
         'X-Title': 'Student Task Manager',
       },
       body: JSON.stringify({

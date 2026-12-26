@@ -4,7 +4,6 @@ import {
   CheckSquare,
   Plus,
   GraduationCap,
-  Sparkles,
   RotateCcw
 } from 'lucide-react';
 

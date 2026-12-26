@@ -15,7 +15,6 @@ import {
   Plus,
   Loader2,
   RotateCcw,
-  X,
   ListOrdered,
 } from 'lucide-react';
 

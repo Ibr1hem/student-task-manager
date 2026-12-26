@@ -158,13 +158,6 @@ export function sortTasks(tasks: Task[], sortOption: DeadlineSortOption = 'neare
 }
 
 /**
- * Backward compatibility alias for sorting tasks by nearest deadline
- */
-export function sortTasksByDueDate(tasks: Task[]): Task[] {
-  return sortTasks(tasks, 'nearest');
-}
-
-/**
  * Generates initial demo tasks for university classroom demonstration
  */
 export function getDefaultSampleTasks(): Task[] {

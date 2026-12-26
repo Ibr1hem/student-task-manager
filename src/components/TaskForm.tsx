@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Task, TaskFormData } from '../types/task';
-import { getTodayDateString } from '../services/storage';
-import { BookOpen, Calendar, AlignLeft, Check, X, AlertCircle } from 'lucide-react';
+import { getRelativeDateString, getTodayDateString } from '../services/storage';
+import { BookOpen, Calendar, Check, AlertCircle } from 'lucide-react';
 
 interface TaskFormProps {
   initialTask?: Task | null;
@@ -27,12 +27,6 @@ export const TaskForm: React.FC<TaskFormProps> = ({
     title?: string;
     subject?: string;
     dueDate?: string;
-  }>({});
-
-  const [touched, setTouched] = useState<{
-    title?: boolean;
-    subject?: boolean;
-    dueDate?: boolean;
   }>({});
 
   useEffect(() => {
@@ -73,7 +67,6 @@ export const TaskForm: React.FC<TaskFormProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setTouched({ title: true, subject: true, dueDate: true });
 
     if (validate()) {
       onSave({
@@ -114,7 +107,6 @@ export const TaskForm: React.FC<TaskFormProps> = ({
           type="text"
           value={formData.title}
           onChange={(e) => handleFieldChange('title', e.target.value)}
-          onBlur={() => setTouched((prev) => ({ ...prev, title: true }))}
           placeholder="e.g. Chapter 4 Problem Set or Midterm Research Paper"
           className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 ${
             errors.title
@@ -148,7 +140,6 @@ export const TaskForm: React.FC<TaskFormProps> = ({
             type="text"
             value={formData.subject}
             onChange={(e) => handleFieldChange('subject', e.target.value)}
-            onBlur={() => setTouched((prev) => ({ ...prev, subject: true }))}
             placeholder="e.g. CS 101 or Calculus I"
             className={`w-full rounded-lg border pl-9 pr-3.5 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 ${
               errors.subject
@@ -193,7 +184,6 @@ export const TaskForm: React.FC<TaskFormProps> = ({
             type="date"
             value={formData.dueDate}
             onChange={(e) => handleFieldChange('dueDate', e.target.value)}
-            onBlur={() => setTouched((prev) => ({ ...prev, dueDate: true }))}
             className={`w-full rounded-lg border pl-9 pr-3.5 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 ${
               errors.dueDate
                 ? 'border-red-400 bg-red-50/20 focus:border-red-500 focus:ring-red-200'
@@ -212,14 +202,7 @@ export const TaskForm: React.FC<TaskFormProps> = ({
           <span className="text-gray-300">•</span>
           <button
             type="button"
-            onClick={() => {
-              const d = new Date();
-              d.setDate(d.getDate() + 1);
-              const year = d.getFullYear();
-              const month = String(d.getMonth() + 1).padStart(2, '0');
-              const day = String(d.getDate()).padStart(2, '0');
-              handleFieldChange('dueDate', `${year}-${month}-${day}`);
-            }}
+            onClick={() => handleFieldChange('dueDate', getRelativeDateString(1))}
             className="text-xs text-blue-600 hover:underline font-medium"
           >
             Tomorrow
@@ -227,14 +210,7 @@ export const TaskForm: React.FC<TaskFormProps> = ({
           <span className="text-gray-300">•</span>
           <button
             type="button"
-            onClick={() => {
-              const d = new Date();
-              d.setDate(d.getDate() + 7);
-              const year = d.getFullYear();
-              const month = String(d.getMonth() + 1).padStart(2, '0');
-              const day = String(d.getDate()).padStart(2, '0');
-              handleFieldChange('dueDate', `${year}-${month}-${day}`);
-            }}
+            onClick={() => handleFieldChange('dueDate', getRelativeDateString(7))}
             className="text-xs text-blue-600 hover:underline font-medium"
           >
             Next Week
